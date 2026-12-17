@@ -1,4 +1,4 @@
-import type { DoclightEvent } from "./schema"
+import type { PromptSurfaceEvent } from "./schema"
 
 const REDACTED = "[REDACTED]"
 
@@ -115,9 +115,9 @@ function redactWith(value: string, replacement: string): string {
  * Disabling via privacy.redactSecrets is discouraged — secrets may leak to ingest.
  */
 export function redactEvent(
-  event: DoclightEvent,
+  event: PromptSurfaceEvent,
   enabled: boolean,
-): DoclightEvent {
+): PromptSurfaceEvent {
   if (!enabled) return event
 
   const redacted = { ...event }

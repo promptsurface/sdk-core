@@ -10,7 +10,7 @@ const readJson = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 
 export function checkConsistency(pkg, config, manifest) {
   const errors = [];
-  if (pkg.name !== '@doclight/core') errors.push(`unexpected package name ${pkg.name}`);
+  if (pkg.name !== '@promptsurface/core') errors.push(`unexpected package name ${pkg.name}`);
   if (config['release-type'] !== 'node') errors.push('release-type must be node');
   if (config.packages?.['.']?.['package-name'] !== pkg.name) errors.push('config package-name mismatch');
   if (!manifest['.']) errors.push('manifest missing "."');
@@ -22,7 +22,7 @@ export function checkConsistency(pkg, config, manifest) {
 
 // Returns 'publish' when the version is absent, 'skip' when published with the same integrity.
 export async function registryDecision(version, localIntegrity, fetchImpl = fetch) {
-  const res = await fetchImpl('https://registry.npmjs.org/@doclight%2fcore');
+  const res = await fetchImpl('https://registry.npmjs.org/@promptsurface%2fcore');
   if (res.status === 404) return 'publish';
   if (!res.ok) throw new Error(`registry lookup failed: HTTP ${res.status}`);
   const meta = await res.json();

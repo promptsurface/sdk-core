@@ -1,4 +1,4 @@
-import type { DoclightEvent } from "./schema"
+import type { PromptSurfaceEvent } from "./schema"
 
 type DropPolicy = "drop_oldest" | "drop_newest"
 
@@ -7,7 +7,7 @@ export interface QueueStats {
 }
 
 export class EventQueue {
-  private readonly items: DoclightEvent[] = []
+  private readonly items: PromptSurfaceEvent[] = []
   private readonly maxSize: number
   private readonly dropPolicy: DropPolicy
   readonly stats: QueueStats = { droppedQueueFull: 0 }
@@ -21,7 +21,7 @@ export class EventQueue {
     return this.items.length
   }
 
-  enqueue(event: DoclightEvent): void {
+  enqueue(event: PromptSurfaceEvent): void {
     if (this.items.length < this.maxSize) {
       this.items.push(event)
       return
@@ -37,7 +37,7 @@ export class EventQueue {
     this.stats.droppedQueueFull++
   }
 
-  drain(max: number): DoclightEvent[] {
+  drain(max: number): PromptSurfaceEvent[] {
     return this.items.splice(0, Math.min(max, this.items.length))
   }
 }

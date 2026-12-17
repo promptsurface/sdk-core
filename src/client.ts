@@ -3,12 +3,12 @@ import { Flusher } from "./flusher"
 import { EventQueue } from "./queue"
 import { redactEvent } from "./redact"
 import {
-  doclightConfigSchema,
-  doclightEventSchema,
-  type DoclightConfigInput,
-  type DoclightEvent,
-  type DoclightEventType,
-  type ResolvedDoclightConfig,
+  promptSurfaceConfigSchema,
+  promptSurfaceEventSchema,
+  type PromptSurfaceConfigInput,
+  type PromptSurfaceEvent,
+  type PromptSurfaceEventType,
+  type ResolvedPromptSurfaceConfig,
 } from "./schema"
 
 type EventStatus = "success" | "failed" | "timeout" | "cancelled"
@@ -18,14 +18,14 @@ import { NoopTransport, type Transport } from "./transport"
 
 export type { SdkIdentity } from "./sdk"
 
-export type DoclightConfig = DoclightConfigInput & {
+export type PromptSurfaceConfig = PromptSurfaceConfigInput & {
   /** Pluggable send implementation; outside Zod validation. */
   sender?: Transport
-  /** SDK identity in batch envelope; defaults to @doclight/core. */
+  /** SDK identity in batch envelope; defaults to @promptsurface/core. */
   sdk?: SdkIdentity
 }
 
-export interface DoclightStats {
+export interface PromptSurfaceStats {
   enqueued: number
   sent: number
   droppedQueueFull: number
@@ -34,7 +34,7 @@ export interface DoclightStats {
 }
 
 type TrackFields = Omit<
-  Partial<DoclightEvent>,
+  Partial<PromptSurfaceEvent>,
   "eventId" | "timestamp" | "type" | "source" | "environment"
 > & { sessionId: string }
 
@@ -62,14 +62,14 @@ function randomUUID(): string {
   })
 }
 
-export class Doclight {
+export class PromptSurface {
   private readonly strict: boolean
   private readonly disabled: boolean
-  private readonly config: ResolvedDoclightConfig | undefined
+  private readonly config: ResolvedPromptSurfaceConfig | undefined
   private readonly queue: EventQueue | undefined
   private readonly flusher: Flusher | undefined
   private readonly warnOnce: WarnOnce
-  private readonly stats: DoclightStats = {
+  private readonly stats: PromptSurfaceStats = {
     enqueued: 0,
     sent: 0,
     droppedQueueFull: 0,
@@ -79,9 +79,9 @@ export class Doclight {
   private shutDown = false
   private shutdownPromise: Promise<void> | undefined
 
-  constructor(config: DoclightConfig) {
+  constructor(config: PromptSurfaceConfig) {
     const { sender, sdk, ...schemaInput } = config
-    const parsed = doclightConfigSchema.safeParse(schemaInput)
+    const parsed = promptSurfaceConfigSchema.safeParse(schemaInput)
     this.warnOnce = createWarnOnce(
       parsed.success ? parsed.data.debug : Boolean(schemaInput.debug),
     )
@@ -121,7 +121,7 @@ export class Doclight {
     this.flusher.start()
   }
 
-  track<T extends DoclightEventType>(
+  track<T extends PromptSurfaceEventType>(
     type: T,
     fields: T extends "website_request" ? WebsiteTrackFields : TrackFields,
   ): void {
@@ -141,7 +141,7 @@ export class Doclight {
         delete raw.context
       }
 
-      const parsed = doclightEventSchema.safeParse(raw)
+      const parsed = promptSurfaceEventSchema.safeParse(raw)
       if (!parsed.success) {
         if (this.strict) throw parsed.error
         this.stats.droppedInvalid++
@@ -257,7 +257,7 @@ export class Doclight {
     return this.shutdownPromise
   }
 
-  getStats(): DoclightStats {
+  getStats(): PromptSurfaceStats {
     if (this.queue) {
       this.stats.droppedQueueFull = this.queue.stats.droppedQueueFull
     }

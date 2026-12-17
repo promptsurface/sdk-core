@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
-  doclightConfigSchema,
-  doclightEventSchema,
+  promptSurfaceConfigSchema,
+  promptSurfaceEventSchema,
   ingestBatchRequestSchema,
   SCHEMA_VERSION,
 } from "./index"
@@ -20,21 +20,21 @@ function minimalEvent(
   }
 }
 
-describe("doclightEventSchema", () => {
+describe("promptSurfaceEventSchema", () => {
   it("accepts a minimal session_started event", () => {
-    const result = doclightEventSchema.safeParse(minimalEvent())
+    const result = promptSurfaceEventSchema.safeParse(minimalEvent())
     expect(result.success).toBe(true)
   })
 
   it("accepts a minimal tool_called event with toolName", () => {
-    const result = doclightEventSchema.safeParse(
+    const result = promptSurfaceEventSchema.safeParse(
       minimalEvent({ type: "tool_called", toolName: "search" }),
     )
     expect(result.success).toBe(true)
   })
 
   it("accepts a minimal api_called event with apiEndpoint", () => {
-    const result = doclightEventSchema.safeParse(
+    const result = promptSurfaceEventSchema.safeParse(
       minimalEvent({
         type: "api_called",
         apiEndpoint: "https://api.example.com/v1/items",
@@ -44,14 +44,14 @@ describe("doclightEventSchema", () => {
   })
 
   it("accepts a minimal error_occurred event with errorType", () => {
-    const result = doclightEventSchema.safeParse(
+    const result = promptSurfaceEventSchema.safeParse(
       minimalEvent({ type: "error_occurred", errorType: "TimeoutError" }),
     )
     expect(result.success).toBe(true)
   })
 
   it("rejects an unknown event type", () => {
-    const result = doclightEventSchema.safeParse(
+    const result = promptSurfaceEventSchema.safeParse(
       minimalEvent({ type: "unknown_type" }),
     )
     expect(result.success).toBe(false)
@@ -65,7 +65,7 @@ describe("doclightEventSchema", () => {
   it("rejects a missing eventId", () => {
     const event = minimalEvent()
     delete event.eventId
-    const result = doclightEventSchema.safeParse(event)
+    const result = promptSurfaceEventSchema.safeParse(event)
     expect(result.success).toBe(false)
     if (!result.success) {
       expect(result.error.issues.some((issue) => issue.path.includes("eventId"))).toBe(
@@ -75,7 +75,7 @@ describe("doclightEventSchema", () => {
   })
 
   it("rejects a bad timestamp", () => {
-    const result = doclightEventSchema.safeParse(
+    const result = promptSurfaceEventSchema.safeParse(
       minimalEvent({ timestamp: "not-a-datetime" }),
     )
     expect(result.success).toBe(false)
@@ -87,7 +87,7 @@ describe("doclightEventSchema", () => {
   })
 
   it("rejects tool_called without toolName", () => {
-    const result = doclightEventSchema.safeParse(
+    const result = promptSurfaceEventSchema.safeParse(
       minimalEvent({ type: "tool_called" }),
     )
     expect(result.success).toBe(false)
@@ -106,7 +106,7 @@ describe("doclightEventSchema", () => {
     const metadata = Object.fromEntries(
       Array.from({ length: 51 }, (_, index) => [`key${index}`, "value"]),
     )
-    const result = doclightEventSchema.safeParse(minimalEvent({ metadata }))
+    const result = promptSurfaceEventSchema.safeParse(minimalEvent({ metadata }))
     expect(result.success).toBe(false)
     if (!result.success) {
       expect(
@@ -119,7 +119,7 @@ describe("doclightEventSchema", () => {
 
   it("rejects metadata over 1 KB serialized", () => {
     const metadata = { payload: "x".repeat(1025) }
-    const result = doclightEventSchema.safeParse(minimalEvent({ metadata }))
+    const result = promptSurfaceEventSchema.safeParse(minimalEvent({ metadata }))
     expect(result.success).toBe(false)
     if (!result.success) {
       expect(
@@ -135,7 +135,7 @@ describe("ingestBatchRequestSchema", () => {
   const minimalBatch = {
     schemaVersion: SCHEMA_VERSION,
     projectId: "proj_1",
-    sdk: { name: "@doclight/node", version: "0.0.0" },
+    sdk: { name: "@promptsurface/node", version: "0.0.0" },
     events: [minimalEvent()],
   }
 
@@ -171,14 +171,14 @@ describe("ingestBatchRequestSchema", () => {
   })
 })
 
-describe("doclightConfigSchema", () => {
+describe("promptSurfaceConfigSchema", () => {
   it("applies defaults when only apiKey and projectId are provided", () => {
-    const config = doclightConfigSchema.parse({
+    const config = promptSurfaceConfigSchema.parse({
       apiKey: "dl_key",
       projectId: "proj_1",
     })
 
-    expect(config.endpoint).toBe("https://ingest.doclight.app")
+    expect(config.endpoint).toBe("https://ingest.promptsurface.com")
     expect(config.transport.mode).toBe("async")
     expect(config.transport.batchSize).toBe(50)
     expect(config.transport.flushIntervalMs).toBe(3000)
@@ -194,7 +194,7 @@ describe("doclightConfigSchema", () => {
   })
 
   it("defaults captureInputs and captureOutputs to false", () => {
-    const config = doclightConfigSchema.parse({
+    const config = promptSurfaceConfigSchema.parse({
       apiKey: "dl_key",
       projectId: "proj_1",
     })
@@ -204,7 +204,7 @@ describe("doclightConfigSchema", () => {
   })
 
   it("rejects an invalid dropPolicy", () => {
-    const result = doclightConfigSchema.safeParse({
+    const result = promptSurfaceConfigSchema.safeParse({
       apiKey: "dl_key",
       projectId: "proj_1",
       transport: { dropPolicy: "drop_all" },

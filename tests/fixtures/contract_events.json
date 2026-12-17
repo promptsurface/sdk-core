@@ -443,7 +443,7 @@
         "schemaVersion": "1",
         "projectId": "proj_1",
         "sdk": {
-          "name": "@doclight/node",
+          "name": "@promptsurface/node",
           "version": "0.0.0"
         },
         "events": []
@@ -457,7 +457,7 @@
         "schemaVersion": "1",
         "projectId": "proj_1",
         "sdk": {
-          "name": "@doclight/node",
+          "name": "@promptsurface/node",
           "version": "0.0.0"
         },
         "events": [
@@ -478,7 +478,7 @@
         "schemaVersion": "1",
         "projectId": "proj_1",
         "sdk": {
-          "name": "@doclight/node",
+          "name": "@promptsurface/node",
           "version": "0.0.0"
         },
         "events": [
@@ -3493,7 +3493,7 @@
         "schemaVersion": "1",
         "projectId": "proj_1",
         "sdk": {
-          "name": "@doclight/node",
+          "name": "@promptsurface/node",
           "version": "0.0.0"
         },
         "events": [

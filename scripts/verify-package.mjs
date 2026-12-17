@@ -19,7 +19,7 @@ const fail = (msg) => {
 const assert = (cond, msg) => cond || fail(msg)
 
 // 2. Pack the exact artifact
-const work = mkdtempSync(join(tmpdir(), "doclight-verify-"))
+const work = mkdtempSync(join(tmpdir(), "promptsurface-verify-"))
 try {
   const argIdx = process.argv.indexOf("--tarball")
   let tarball
@@ -36,13 +36,13 @@ try {
   run("tar", ["-xzf", tarball, "-C", extracted, "package/package.json"], root)
   const pkg = JSON.parse(readFileSync(join(extracted, "package/package.json"), "utf8"))
   // 1. Metadata (from the tarball)
-  assert(pkg.name === "@doclight/core", "unexpected package name")
+  assert(pkg.name === "@promptsurface/core", "unexpected package name")
   assert(/^\d+\.\d+\.\d+/.test(pkg.version), "version is not semver")
   assert(
-    pkg.repository?.url === "https://github.com/doclight-lab/sdk-core",
-    `repository.url must be https://github.com/doclight-lab/sdk-core (got ${pkg.repository?.url})`,
+    pkg.repository?.url === "https://github.com/promptsurface/sdk-core",
+    `repository.url must be https://github.com/promptsurface/sdk-core (got ${pkg.repository?.url})`,
   )
-  assert(String(pkg.bugs).startsWith("https://github.com/doclight-lab/sdk-core"), "bugs URL mismatch")
+  assert(String(pkg.bugs).startsWith("https://github.com/promptsurface/sdk-core"), "bugs URL mismatch")
   assert(pkg.publishConfig?.access === "public", "publishConfig.access must be public")
   assert(pkg.license, "license missing")
   assert(pkg.engines?.node, "engines.node missing")
@@ -73,12 +73,12 @@ try {
   writeFileSync(
     join(app, "esm.mjs"),
     `import { readFileSync } from "node:fs"
-import * as core from "@doclight/core"
+import * as core from "@promptsurface/core"
 const { fixtures } = JSON.parse(readFileSync("./fixtures.json", "utf8"))
-if (typeof core.Doclight !== "function") throw new Error("Doclight export missing (esm)")
+if (typeof core.PromptSurface !== "function") throw new Error("PromptSurface export missing (esm)")
 let n = 0
 for (const f of fixtures) {
-  const r = (f.schema === "event" ? core.doclightEventSchema : core.ingestBatchRequestSchema).safeParse(f.payload)
+  const r = (f.schema === "event" ? core.promptSurfaceEventSchema : core.ingestBatchRequestSchema).safeParse(f.payload)
   if (r.success !== (f.expect === "accept")) throw new Error("fixture mismatch (esm): " + f.name)
   n++
 }
@@ -89,12 +89,12 @@ console.log("esm ok, fixtures:", n)
   writeFileSync(
     join(app, "cjs.cjs"),
     `const { readFileSync } = require("node:fs")
-const core = require("@doclight/core")
+const core = require("@promptsurface/core")
 const { fixtures } = JSON.parse(readFileSync("./fixtures.json", "utf8"))
-if (typeof core.Doclight !== "function") throw new Error("Doclight export missing (cjs)")
+if (typeof core.PromptSurface !== "function") throw new Error("PromptSurface export missing (cjs)")
 let n = 0
 for (const f of fixtures) {
-  const r = (f.schema === "event" ? core.doclightEventSchema : core.ingestBatchRequestSchema).safeParse(f.payload)
+  const r = (f.schema === "event" ? core.promptSurfaceEventSchema : core.ingestBatchRequestSchema).safeParse(f.payload)
   if (r.success !== (f.expect === "accept")) throw new Error("fixture mismatch (cjs): " + f.name)
   n++
 }
@@ -104,10 +104,10 @@ console.log("cjs ok, fixtures:", n)
   // Types (both module resolutions)
   writeFileSync(
     join(app, "types.ts"),
-    `import { Doclight, NoopTransport, type DoclightConfig, type Transport } from "@doclight/core"
+    `import { PromptSurface, NoopTransport, type PromptSurfaceConfig, type Transport } from "@promptsurface/core"
 const t: Transport = new NoopTransport()
-export type Cfg = DoclightConfig
-export const make = (c: DoclightConfig) => new Doclight(c)
+export type Cfg = PromptSurfaceConfig
+export const make = (c: PromptSurfaceConfig) => new PromptSurface(c)
 export { t }
 `,
   )

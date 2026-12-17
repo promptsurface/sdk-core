@@ -1,9 +1,9 @@
 import { z } from "zod"
 import {
-  DOCLIGHT_EVENT_TYPES,
+  PROMPTSURFACE_EVENT_TYPES,
   agentIdentitySourceSchema,
   agentIdentityVerificationSchema,
-  doclightEventTypeSchema,
+  promptSurfaceEventTypeSchema,
   eventSourceSchema,
   eventStatusSchema,
   httpMethodSchema,
@@ -54,7 +54,7 @@ export const agentIdentityEvidenceSchema = z.object({
 export const baseEventSchema = z.object({
   eventId: z.string().min(1),
   timestamp: z.string().datetime(),
-  type: doclightEventTypeSchema,
+  type: promptSurfaceEventTypeSchema,
   /** Required for all types except website_request (no fictitious task). */
   sessionId: z.string().min(1).optional(),
   traceId: z.string().optional(),
@@ -90,15 +90,15 @@ export const baseEventSchema = z.object({
 
 /**
  * Structural (refinement-free) event variants. Runtime validation uses
- * doclightEventSchema below; these exist so the generated OpenAPI document
+ * promptSurfaceEventSchema below; these exist so the generated OpenAPI document
  * can express "sessionId required except for website_request" and the
  * completed/aborted status rule with oneOf instead of custom refinements.
  */
 const standardEventSchema = baseEventSchema.extend({
   type: z.enum(
-    DOCLIGHT_EVENT_TYPES.filter((t) => t !== "website_request") as [
-      Exclude<(typeof DOCLIGHT_EVENT_TYPES)[number], "website_request">,
-      ...Exclude<(typeof DOCLIGHT_EVENT_TYPES)[number], "website_request">[],
+    PROMPTSURFACE_EVENT_TYPES.filter((t) => t !== "website_request") as [
+      Exclude<(typeof PROMPTSURFACE_EVENT_TYPES)[number], "website_request">,
+      ...Exclude<(typeof PROMPTSURFACE_EVENT_TYPES)[number], "website_request">[],
     ],
   ),
   sessionId: z.string().min(1),
@@ -121,13 +121,13 @@ const websiteAbortedEventSchema = websiteRequestBase.extend({
   outcome: z.literal("aborted"),
 })
 
-export const doclightEventOpenApiSchema = z.union([
+export const promptSurfaceEventOpenApiSchema = z.union([
   standardEventSchema,
   websiteCompletedEventSchema,
   websiteAbortedEventSchema,
 ])
 
-export const doclightEventSchema = baseEventSchema.superRefine((event, ctx) => {
+export const promptSurfaceEventSchema = baseEventSchema.superRefine((event, ctx) => {
   if (event.type !== "website_request" && !event.sessionId) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
@@ -191,5 +191,5 @@ export const doclightEventSchema = baseEventSchema.superRefine((event, ctx) => {
   }
 })
 
-export type DoclightEventType = z.infer<typeof doclightEventTypeSchema>
-export type DoclightEvent = z.infer<typeof doclightEventSchema>
+export type PromptSurfaceEventType = z.infer<typeof promptSurfaceEventTypeSchema>
+export type PromptSurfaceEvent = z.infer<typeof promptSurfaceEventSchema>

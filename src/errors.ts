@@ -5,7 +5,7 @@ export function createWarnOnce(debug: boolean): WarnOnce {
   return (category, message) => {
     if (!debug || seen.has(category)) return
     seen.add(category)
-    console.warn(`[doclight] ${message}`)
+    console.warn(`[promptsurface] ${message}`)
   }
 }
 

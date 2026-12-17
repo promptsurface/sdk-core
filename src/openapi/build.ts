@@ -6,7 +6,7 @@ import {
 import { z } from "zod"
 import {
   DEFAULT_INGEST_ENDPOINT,
-  doclightEventOpenApiSchema,
+  promptSurfaceEventOpenApiSchema,
   INGEST_BATCH_PATH,
   ingestBatchRequestSchema,
   ingestBatchResponseSchema,
@@ -25,7 +25,7 @@ const errorResponseSchema = z
 export const EXAMPLE_INGEST_BATCH_REQUEST = {
   schemaVersion: SCHEMA_VERSION,
   projectId: "proj_abc",
-  sdk: { name: "@doclight/node", version: "0.0.0" },
+  sdk: { name: "@promptsurface/node", version: "0.0.0" },
   events: [
     {
       eventId: "evt_1",
@@ -38,7 +38,7 @@ export const EXAMPLE_INGEST_BATCH_REQUEST = {
 
 /** Same envelope as ingestBatchRequestSchema, with structural event variants. */
 const openApiIngestBatchRequestSchema = ingestBatchRequestSchema.extend({
-  events: z.array(doclightEventOpenApiSchema).min(1).max(500),
+  events: z.array(promptSurfaceEventOpenApiSchema).min(1).max(500),
 })
 
 export function sortKeys<T>(value: T): T {
@@ -71,7 +71,7 @@ export function buildOpenApiDocument(): Record<string, unknown> {
   registry.registerComponent("securitySchemes", "bearerAuth", {
     type: "http",
     scheme: "bearer",
-    description: "Doclight API key",
+    description: "PromptSurface API key",
   })
 
   registry.registerPath({
@@ -90,9 +90,9 @@ export function buildOpenApiDocument(): Record<string, unknown> {
         },
       },
       headers: z.object({
-        "x-doclight-sdk": z.string().openapi({
-          description: "SDK identifier, e.g. @doclight/node/0.0.0",
-          example: "@doclight/node/0.0.0",
+        "x-promptsurface-sdk": z.string().openapi({
+          description: "SDK identifier, e.g. @promptsurface/node/0.0.0",
+          example: "@promptsurface/node/0.0.0",
         }),
       }),
     },
@@ -144,9 +144,9 @@ export function buildOpenApiDocument(): Record<string, unknown> {
   return generator.generateDocument({
     openapi: "3.0.3",
     info: {
-      title: "Doclight Ingest API",
+      title: "PromptSurface Ingest API",
       version: "1.0.0",
-      description: "SDK event ingest contract for Doclight v1",
+      description: "SDK event ingest contract for PromptSurface v1",
     },
     servers: [{ url: DEFAULT_INGEST_ENDPOINT }],
   }) as unknown as Record<string, unknown>
