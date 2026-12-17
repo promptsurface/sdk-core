@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { doclightEventSchema } from "./schema"
+import { promptSurfaceEventSchema } from "./schema"
 import { buildWebsiteRequestEvent, sanitizeWebsiteUrl } from "./website"
 
 const base = {
@@ -34,7 +34,7 @@ describe("website sanitization", () => {
     expect(event?.route).toBe("/docs")
     expect(event?.referrerOrigin).toBe("https://search.example.org")
     expect(event?.agentIdentity?.verification).toBe("unverified")
-    expect(doclightEventSchema.safeParse(event).success).toBe(true)
+    expect(promptSurfaceEventSchema.safeParse(event).success).toBe(true)
   })
 
   it("marks missing agent identity as unknown", () => {
@@ -46,7 +46,7 @@ describe("website sanitization", () => {
       source: "unknown",
       verification: "unknown",
     })
-    expect(doclightEventSchema.safeParse(event).success).toBe(true)
+    expect(promptSurfaceEventSchema.safeParse(event).success).toBe(true)
   })
 
   it("bounds long routes", () => {
@@ -55,7 +55,7 @@ describe("website sanitization", () => {
       url: `https://example.com/${"a".repeat(2000)}`,
     })
     expect(event?.route?.length).toBe(512)
-    expect(doclightEventSchema.safeParse(event).success).toBe(true)
+    expect(promptSurfaceEventSchema.safeParse(event).success).toBe(true)
   })
 
   it("rejects IP literal hosts", () => {

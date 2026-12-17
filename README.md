@@ -1,16 +1,20 @@
-# @doclight/core
+# @promptsurface/core
 
-`@doclight/core` is the foundation of the Doclight Agent Observability SDK: it defines the versioned event schema, the async in-memory queue, the flusher, and the transport interface that wires them together. It has no Node.js-specific dependencies and no concrete HTTP implementation — it is designed to be embedded in environment-specific packages.
+> **Renamed to `@promptsurface/core`.** This package was published as `@doclight/core`; `@doclight/core` is deprecated and gets no new releases.
+> Replace `@doclight/core` with `@promptsurface/core` in `package.json` and in your imports. The old export names (`Doclight`, `DoclightConfig`, `doclightEventSchema` and the rest) still work as deprecated aliases.
+> Keys that start with `aeok_` keep working; new keys start with `ps_`.
 
-**Most customers should install `@doclight/node` instead**, which wires `@doclight/core` with an HTTP transport and process lifecycle hooks. Use `@doclight/core` directly only if you are building a custom transport or framework adapter.
+`@promptsurface/core` is the foundation of the PromptSurface Agent Observability SDK: it defines the versioned event schema, the async in-memory queue, the flusher, and the transport interface that wires them together. It has no Node.js-specific dependencies and no concrete HTTP implementation — it is designed to be embedded in environment-specific packages.
+
+**Most customers should install `@promptsurface/node` instead**, which wires `@promptsurface/core` with an HTTP transport and process lifecycle hooks. Use `@promptsurface/core` directly only if you are building a custom transport or framework adapter.
 
 ## Usage
 
 ```ts
-import { Doclight } from "@doclight/core"
+import { PromptSurface } from "@promptsurface/core"
 
-const client = new Doclight({
-  apiKey: process.env.DOCLIGHT_API_KEY!,
+const client = new PromptSurface({
+  apiKey: process.env.PROMPTSURFACE_API_KEY!,
   projectId: "proj_abc",
 })
 
@@ -117,11 +121,11 @@ Use `buildWebsiteRequestEvent()` / `sanitizeWebsiteUrl()` to strip credentials, 
 
 ## Config defaults
 
-`doclightConfigSchema.parse({ apiKey, projectId })` yields a fully resolved config:
+`promptSurfaceConfigSchema.parse({ apiKey, projectId })` yields a fully resolved config:
 
 | Field | Default |
 | --- | --- |
-| `endpoint` | `https://ingest.doclight.app` |
+| `endpoint` | `https://ingest.promptsurface.com` |
 | `transport.mode` | `"async"` |
 | `transport.batchSize` | `50` |
 | `transport.flushIntervalMs` | `3000` |
@@ -137,9 +141,9 @@ Use `buildWebsiteRequestEvent()` / `sanitizeWebsiteUrl()` to strip credentials, 
 
 ## Source and issues
 
-- Source: https://github.com/doclight-lab/sdk-core
-- Issues: https://github.com/doclight-lab/sdk-core/issues
+- Source: https://github.com/promptsurface/sdk-core
+- Issues: https://github.com/promptsurface/sdk-core/issues
 
 ---
 
-[Full documentation →](https://doclight.app/docs)
+[Full documentation →](https://promptsurface.com/docs)

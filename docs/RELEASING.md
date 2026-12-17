@@ -1,4 +1,4 @@
-# Releasing `@doclight/core`
+# Releasing `@promptsurface/core`
 
 ## Local verification
 
@@ -11,12 +11,12 @@ On success the verified tarball is kept in `.artifacts/` (gitignored); publish t
 
 ## npm ownership and configuration (maintainer, one-time)
 
-1. An npm account with 2FA owns the `@doclight` scope (org) with permission to publish `@doclight/core` (public).
-2. Prefer npm Trusted Publishing (OIDC) for `doclight-lab/sdk-core`, workflow `release.yml`, environment `npm-publish`.
-   Fallback: a granular, publish-only automation token scoped to `@doclight/core`, stored as the `NPM_TOKEN`
+1. An npm account with 2FA owns the `@promptsurface` scope (org) with permission to publish `@promptsurface/core` (public).
+2. Prefer npm Trusted Publishing (OIDC) for `promptsurface/sdk-core`, workflow `release.yml`, environment `npm-publish`.
+   Fallback: a granular, publish-only automation token scoped to `@promptsurface/core`, stored as the `NPM_TOKEN`
    secret of the `npm-publish` GitHub environment (required reviewers; restricted to `main`) - never a repository-wide
    secret exposed to PR jobs.
-3. Confirm with `npm access list packages @doclight` / `npm view @doclight/core` (404 before first release is expected).
+3. Confirm with `npm access list packages @promptsurface` / `npm view @promptsurface/core` (404 before first release is expected).
 
 ## Release Please (replaces Changesets)
 
@@ -35,7 +35,7 @@ from `devDependencies`, and refresh `pnpm-lock.yaml`.
 
 Registry history was inspected: only `0.1.0` is published (`0.1.1` in `package.json` was never published). Target is
 `0.2.0`, forced by `"release-as": "0.2.0"` in the config. **After the 0.2.0 release PR merges, remove `release-as`.**
-Re-check `npm view @doclight/core versions` before merging; never overwrite a published version.
+Re-check `npm view @promptsurface/core versions` before merging; never overwrite a published version.
 
 1. Apply the workflow patch below (trusted maintainer) and configure npm access.
 2. Merge the Release Please PR for 0.2.0 (squash). The same workflow run sees `release_created`, checks out the
@@ -51,7 +51,7 @@ registry guard makes repeats idempotent.
 ## Required workflow changes (trusted maintainer - protected path `.github/workflows`)
 
 Not applied by the implementation agent. Suggested `release.yml` (secret only in the publish job; `NPM_TOKEN` must
-be an Actions secret/environment secret with publish rights to `@doclight/core`):
+be an Actions secret/environment secret with publish rights to `@promptsurface/core`):
 
 ```yaml
 name: Release
@@ -63,7 +63,7 @@ concurrency: { group: release, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
   release-please:
-    if: github.event_name == 'push' && github.repository == 'doclight-lab/sdk-core'
+    if: github.event_name == 'push' && github.repository == 'promptsurface/sdk-core'
     runs-on: ubuntu-latest
     permissions: { contents: write, pull-requests: write }
     outputs:

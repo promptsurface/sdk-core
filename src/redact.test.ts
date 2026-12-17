@@ -1,4 +1,4 @@
-import { doclightEventSchema } from "./schema"
+import { promptSurfaceEventSchema } from "./schema"
 import { describe, expect, it } from "vitest"
 import { REDACTION_PATTERNS, redactEvent, redactString } from "./redact"
 
@@ -94,6 +94,6 @@ describe("website_request redaction", () => {
   it("keeps redacted correlation ids schema-valid", () => {
     const out = redactEvent(event, true)
     expect(out.correlationId).toBe("REDACTED")
-    expect(doclightEventSchema.safeParse(out).success).toBe(true)
+    expect(promptSurfaceEventSchema.safeParse(out).success).toBe(true)
   })
 })

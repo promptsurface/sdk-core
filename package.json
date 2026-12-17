@@ -1,7 +1,7 @@
 {
-  "name": "@doclight/core",
+  "name": "@promptsurface/core",
   "version": "0.1.1",
-  "description": "Event schema, async queue, and transport interface for the Doclight Agent Observability SDK",
+  "description": "Event schema, async queue, and transport interface for the PromptSurface Agent Observability SDK",
   "keywords": [
     "observability",
     "analytics",
@@ -10,13 +10,13 @@
     "typescript"
   ],
   "license": "MIT",
-  "author": "Doclight <hi@doclight.app>",
-  "homepage": "https://doclight.app",
+  "author": "PromptSurface <hello@promptsurface.com>",
+  "homepage": "https://promptsurface.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/doclight-lab/sdk-core"
+    "url": "https://github.com/promptsurface/sdk-core"
   },
-  "bugs": "https://github.com/doclight-lab/sdk-core/issues",
+  "bugs": "https://github.com/promptsurface/sdk-core/issues",
   "publishConfig": {
     "access": "public"
   },

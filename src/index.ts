@@ -1,8 +1,8 @@
 export * from "./schema"
-export { Doclight } from "./client"
+export { PromptSurface } from "./client"
 export type {
-  DoclightConfig,
-  DoclightStats,
+  PromptSurfaceConfig,
+  PromptSurfaceStats,
   SdkIdentity,
   TrackToolCallFields,
 } from "./client"
@@ -15,3 +15,5 @@ export {
   sanitizeWebsiteUrl,
 } from "./website"
 export type { WebsiteRequestInput } from "./website"
+// Deprecated pre-rename names (Doclight). See ./legacy.ts.
+export * from "./legacy"

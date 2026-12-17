@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-export const DOCLIGHT_EVENT_TYPES = [
+export const PROMPTSURFACE_EVENT_TYPES = [
   "session_started",
   "session_completed",
   "agent_detected",
@@ -20,7 +20,7 @@ export const DOCLIGHT_EVENT_TYPES = [
   "website_request",
 ] as const
 
-export const doclightEventTypeSchema = z.enum(DOCLIGHT_EVENT_TYPES)
+export const promptSurfaceEventTypeSchema = z.enum(PROMPTSURFACE_EVENT_TYPES)
 
 export const eventSourceSchema = z.enum(["sdk", "synthetic", "manual"])
 

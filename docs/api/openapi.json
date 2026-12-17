@@ -724,15 +724,15 @@
     },
     "securitySchemes": {
       "bearerAuth": {
-        "description": "Doclight API key",
+        "description": "PromptSurface API key",
         "scheme": "bearer",
         "type": "http"
       }
     }
   },
   "info": {
-    "description": "SDK event ingest contract for Doclight v1",
-    "title": "Doclight Ingest API",
+    "description": "SDK event ingest contract for PromptSurface v1",
+    "title": "PromptSurface Ingest API",
     "version": "1.0.0"
   },
   "openapi": "3.0.3",
@@ -742,11 +742,11 @@
         "parameters": [
           {
             "in": "header",
-            "name": "x-doclight-sdk",
+            "name": "x-promptsurface-sdk",
             "required": true,
             "schema": {
-              "description": "SDK identifier, e.g. @doclight/node/0.0.0",
-              "example": "@doclight/node/0.0.0",
+              "description": "SDK identifier, e.g. @promptsurface/node/0.0.0",
+              "example": "@promptsurface/node/0.0.0",
               "type": "string"
             }
           }
@@ -766,7 +766,7 @@
                 "projectId": "proj_abc",
                 "schemaVersion": "1",
                 "sdk": {
-                  "name": "@doclight/node",
+                  "name": "@promptsurface/node",
                   "version": "0.0.0"
                 }
               },
@@ -840,7 +840,7 @@
   },
   "servers": [
     {
-      "url": "https://ingest.doclight.app"
+      "url": "https://ingest.promptsurface.com"
     }
   ]
 }

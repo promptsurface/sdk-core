@@ -2,7 +2,7 @@ import { z } from "zod"
 import { dropPolicySchema } from "./common"
 import { DEFAULT_INGEST_ENDPOINT } from "./version"
 
-export const doclightConfigSchema = z.object({
+export const promptSurfaceConfigSchema = z.object({
   apiKey: z.string().min(1),
   projectId: z.string().min(1),
   endpoint: z.string().url().default(DEFAULT_INGEST_ENDPOINT),
@@ -31,5 +31,5 @@ export const doclightConfigSchema = z.object({
   strict: z.boolean().default(false),
 })
 
-export type DoclightConfigInput = z.input<typeof doclightConfigSchema>
-export type ResolvedDoclightConfig = z.output<typeof doclightConfigSchema>
+export type PromptSurfaceConfigInput = z.input<typeof promptSurfaceConfigSchema>
+export type ResolvedPromptSurfaceConfig = z.output<typeof promptSurfaceConfigSchema>

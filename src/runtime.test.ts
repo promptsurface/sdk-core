@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { Doclight, type DoclightConfig } from "./client"
+import { PromptSurface, type PromptSurfaceConfig } from "./client"
 import { EventQueue } from "./queue"
 import type { IngestBatchRequest } from "./schema"
 import { NoopTransport, type Transport, type TransportResult } from "./transport"
 
 const SESSION = "sess_test"
 
-function validConfig(overrides: Partial<DoclightConfig> = {}): DoclightConfig {
+function validConfig(overrides: Partial<PromptSurfaceConfig> = {}): PromptSurfaceConfig {
   return {
     apiKey: "dl_key",
     projectId: "proj_1",
@@ -37,20 +37,20 @@ class MockTransport implements Transport {
   }
 }
 
-function trackN(client: Doclight, n: number, sessionId = SESSION): void {
+function trackN(client: PromptSurface, n: number, sessionId = SESSION): void {
   for (let i = 0; i < n; i++) {
     client.track("session_started", { sessionId, goal: `event-${i}` })
   }
 }
 
-describe("Doclight runtime", () => {
+describe("PromptSurface runtime", () => {
   afterEach(() => {
     vi.useRealTimers()
   })
 
   it("track() returns synchronously without sending before flush", () => {
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 50, flushIntervalMs: 60_000 },
@@ -66,7 +66,7 @@ describe("Doclight runtime", () => {
 
   it("flushes exactly one batch of 50 when batchSize is reached", async () => {
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 50, flushIntervalMs: 60_000 },
@@ -83,7 +83,7 @@ describe("Doclight runtime", () => {
   it("flushes on interval with fake timers", async () => {
     vi.useFakeTimers()
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 500, flushIntervalMs: 3000 },
@@ -101,7 +101,7 @@ describe("Doclight runtime", () => {
 
   it("drop_oldest keeps newest events when queue overflows", async () => {
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: {
@@ -125,7 +125,7 @@ describe("Doclight runtime", () => {
 
   it("drop_newest keeps oldest events when queue overflows", async () => {
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: {
@@ -156,7 +156,7 @@ describe("Doclight runtime", () => {
       reason: "503",
     }))
 
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: {
@@ -191,7 +191,7 @@ describe("Doclight runtime", () => {
     const transport = new MockTransport()
     transport.outcomes = [{ ok: false, retryable: false, reason: "400" }]
 
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 50, flushIntervalMs: 60_000, retries: 3 },
@@ -211,7 +211,7 @@ describe("Doclight runtime", () => {
     const transport = new MockTransport()
     transport.throwOnSend = true
 
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 50, flushIntervalMs: 60_000, retries: 1 },
@@ -226,8 +226,8 @@ describe("Doclight runtime", () => {
   })
 
   it("disables client on invalid config in non-strict mode", () => {
-    const client = new Doclight(
-      validConfig({ apiKey: "" } as unknown as DoclightConfig),
+    const client = new PromptSurface(
+      validConfig({ apiKey: "" } as unknown as PromptSurfaceConfig),
     )
     expect(() =>
       client.track("session_started", { sessionId: SESSION }),
@@ -238,14 +238,14 @@ describe("Doclight runtime", () => {
   it("throws on invalid config in strict mode", () => {
     expect(
       () =>
-        new Doclight(
-          validConfig({ apiKey: "", strict: true } as unknown as DoclightConfig),
+        new PromptSurface(
+          validConfig({ apiKey: "", strict: true } as unknown as PromptSurfaceConfig),
         ),
     ).toThrow()
   })
 
   it("throws on invalid event in strict mode", () => {
-    const client = new Doclight(validConfig({ strict: true }))
+    const client = new PromptSurface(validConfig({ strict: true }))
     expect(() =>
       client.track("tool_called", { sessionId: SESSION }),
     ).toThrow()
@@ -253,7 +253,7 @@ describe("Doclight runtime", () => {
 
   it("strips input/output/prompt top-level fields via schema", async () => {
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 1, flushIntervalMs: 60_000 },
@@ -279,7 +279,7 @@ describe("Doclight runtime", () => {
   it("shutdown flushes pending events and is idempotent", async () => {
     vi.useFakeTimers()
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 500, flushIntervalMs: 60_000 },
@@ -301,7 +301,7 @@ describe("Doclight runtime", () => {
   it("clears flush interval timer on shutdown", async () => {
     vi.useFakeTimers()
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 500, flushIntervalMs: 3000 },
@@ -314,7 +314,7 @@ describe("Doclight runtime", () => {
   })
 
   it("10k track() calls complete in under 1 second with NoopTransport", () => {
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: new NoopTransport(),
         transport: { batchSize: 10_000, flushIntervalMs: 60_000, maxQueueSize: 20_000 },
@@ -362,7 +362,7 @@ describe("EventQueue", () => {
 
   it("accepts website_request without a session and sanitizes the URL", async () => {
     const transport = new MockTransport()
-    const client = new Doclight(
+    const client = new PromptSurface(
       validConfig({
         sender: transport,
         transport: { batchSize: 50, flushIntervalMs: 60_000 },

@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { doclightEventSchema } from "./events"
+import { promptSurfaceEventSchema } from "./events"
 import { SCHEMA_VERSION } from "./version"
 
 /**
@@ -14,7 +14,7 @@ export const ingestBatchRequestSchema = z.object({
     name: z.string().min(1),
     version: z.string().min(1),
   }),
-  events: z.array(doclightEventSchema).min(1).max(500),
+  events: z.array(promptSurfaceEventSchema).min(1).max(500),
 })
 
 export const ingestBatchResponseSchema = z.object({

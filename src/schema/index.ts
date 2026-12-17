@@ -1,6 +1,6 @@
 export {
-  DOCLIGHT_EVENT_TYPES,
-  doclightEventTypeSchema,
+  PROMPTSURFACE_EVENT_TYPES,
+  promptSurfaceEventTypeSchema,
   dropPolicySchema,
   eventSourceSchema,
   eventStatusSchema,
@@ -13,19 +13,19 @@ export {
 export {
   agentIdentityEvidenceSchema,
   baseEventSchema,
-  doclightEventSchema,
-  doclightEventOpenApiSchema,
+  promptSurfaceEventSchema,
+  promptSurfaceEventOpenApiSchema,
   WEBSITE_MAX_DURATION_MS,
   websiteHostSchema,
 } from "./events"
-export type { DoclightEvent, DoclightEventType } from "./events"
+export type { PromptSurfaceEvent, PromptSurfaceEventType } from "./events"
 export {
   ingestBatchRequestSchema,
   ingestBatchResponseSchema,
 } from "./batch"
 export type { IngestBatchRequest, IngestBatchResponse } from "./batch"
-export { doclightConfigSchema } from "./config"
-export type { DoclightConfigInput, ResolvedDoclightConfig } from "./config"
+export { promptSurfaceConfigSchema } from "./config"
+export type { PromptSurfaceConfigInput, ResolvedPromptSurfaceConfig } from "./config"
 export {
   DEFAULT_INGEST_ENDPOINT,
   INGEST_BATCH_PATH,

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain ESM script without types
 import { checkConsistency, registryDecision } from '../scripts/release-guard.mjs';
 
-const pkg = { name: '@doclight/core', publishConfig: { access: 'public' } };
-const config = { 'release-type': 'node', 'release-as': '0.2.0', packages: { '.': { 'package-name': '@doclight/core' } } };
+const pkg = { name: '@promptsurface/core', publishConfig: { access: 'public' } };
+const config = { 'release-type': 'node', 'release-as': '0.2.0', packages: { '.': { 'package-name': '@promptsurface/core' } } };
 const res = (status: number, body: unknown = {}) => async () =>
   ({ status, ok: status >= 200 && status < 300, json: async () => body }) as Response;
 

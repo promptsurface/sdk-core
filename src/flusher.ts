@@ -1,6 +1,6 @@
 import type { WarnOnce } from "./errors"
 import type { EventQueue } from "./queue"
-import type { ResolvedDoclightConfig } from "./schema"
+import type { ResolvedPromptSurfaceConfig } from "./schema"
 import { SCHEMA_VERSION } from "./schema"
 import type { IngestBatchRequest } from "./schema"
 import type { Transport } from "./transport"
@@ -16,7 +16,7 @@ export interface SendStats {
 export class Flusher {
   private readonly queue: EventQueue
   private readonly transport: Transport
-  private readonly config: ResolvedDoclightConfig
+  private readonly config: ResolvedPromptSurfaceConfig
   private readonly stats: SendStats
   private readonly warnOnce: WarnOnce
   private readonly sdk: SdkIdentity
@@ -28,7 +28,7 @@ export class Flusher {
   constructor(
     queue: EventQueue,
     transport: Transport,
-    config: ResolvedDoclightConfig,
+    config: ResolvedPromptSurfaceConfig,
     stats: SendStats,
     warnOnce: WarnOnce,
     sdk?: SdkIdentity,

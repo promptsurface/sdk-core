@@ -8,4 +8,4 @@ export const INGEST_BATCH_PATH = "/v1/events/batch"
  * Domain is a placeholder until DNS is live; zero-config SDK installs
  * target production, not localhost.
  */
-export const DEFAULT_INGEST_ENDPOINT = "https://ingest.doclight.app"
+export const DEFAULT_INGEST_ENDPOINT = "https://ingest.promptsurface.com"

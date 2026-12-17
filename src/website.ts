@@ -1,7 +1,7 @@
 import {
-  doclightEventSchema,
+  promptSurfaceEventSchema,
   websiteHostSchema,
-  type DoclightEvent,
+  type PromptSurfaceEvent,
 } from "./schema"
 
 interface WebsiteRequestInputCommon {
@@ -14,7 +14,7 @@ interface WebsiteRequestInputCommon {
   url: string
   /** Absolute base (e.g. `https://example.com`) for relative `url` values. */
   baseUrl?: string
-  httpMethod: NonNullable<DoclightEvent["httpMethod"]>
+  httpMethod: NonNullable<PromptSurfaceEvent["httpMethod"]>
   durationMs?: number
   /** Claimed agent identity (e.g. a User-Agent token). Never verified here. */
   claimedAgent?: string
@@ -68,7 +68,7 @@ export function sanitizeReferrerOrigin(raw: string): string | undefined {
  */
 export function buildWebsiteRequestEvent(
   input: WebsiteRequestInput,
-): DoclightEvent | undefined {
+): PromptSurfaceEvent | undefined {
   const target = sanitizeWebsiteUrl(input.url, input.baseUrl)
   if (!target) return undefined
 
@@ -77,7 +77,7 @@ export function buildWebsiteRequestEvent(
     ? sanitizeReferrerOrigin(input.referrer)
     : undefined
 
-  const event: DoclightEvent = {
+  const event: PromptSurfaceEvent = {
     eventId: input.eventId,
     timestamp: input.timestamp,
     type: "website_request",
@@ -100,6 +100,6 @@ export function buildWebsiteRequestEvent(
   }
 
   // Never hand back an event the ingest contract would reject.
-  const parsed = doclightEventSchema.safeParse(event)
+  const parsed = promptSurfaceEventSchema.safeParse(event)
   return parsed.success ? parsed.data : undefined
 }
