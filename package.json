@@ -1,6 +1,6 @@
 {
   "name": "@promptsurface/core",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Event schema, async queue, and transport interface for the PromptSurface Agent Observability SDK",
   "keywords": [
     "observability",
